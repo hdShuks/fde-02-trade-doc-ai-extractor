@@ -1,0 +1,11 @@
+BILL OF LADING
+B/L No: MSKU-7731-2026
+Shipper: Sunrise Agro Exports Pvt Ltd
+Consignee: To the order of Larkspur Bank
+Notify Party: Harbor Lane Foods Inc.
+Vessel: MV Coral Meridian (fictional)
+Port of Loading: Mundra, India
+Port of Discharge: Port Newark, USA
+Description of Goods: 500 metric tons basmati rice 1121 grade, 20,000 bags of 25 kg
+Shipped on Board Date: 2026-11-20
+L/C No: LKB-LC-2026-0417

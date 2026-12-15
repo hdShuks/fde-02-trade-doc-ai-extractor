@@ -1,0 +1,10 @@
+BILL OF LADING
+B/L No: MSKU-7790-2026
+Shipper: Sunrise Agro Exports Pvt Ltd
+Consignee: To the order of Larkspur Bank
+Vessel: MV Coral Meridian (fictional)
+Port of Loading: Mundra, India
+Port of Discharge: Port of Baltimore, USA
+Description of Goods: 500 metric tons basmati rice 1121 grade
+Shipped on Board Date: 2026-12-03
+L/C No: LKB-LC-2026-0417

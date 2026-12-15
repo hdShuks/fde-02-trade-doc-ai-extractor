@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Trade Document Checker</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
+h1{font-size:1.4rem}.card{border:1px solid #ddd;border-radius:8px;padding:1rem;margin:1rem 0}
+.discrepancy{color:#b00020}.warning{color:#8a6100}.status{font-weight:600}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #eee;padding:4px;text-align:left;font-size:.9rem}
+.low{background:#fff4d6}
+</style></head>
+<body>
+<h1>Trade Document Checker <small>(fictional Larkspur Bank demo)</small></h1>
+<p>Upload a letter of credit, commercial invoice and bill of lading as .txt files. The tool extracts fields and runs a first-pass check. A human checker always makes the decision.</p>
+<input type="file" id="files" multiple accept=".txt"> <button onclick="go()">Check presentation</button>
+<div id="out"></div>
+<script>
+async function go(){
+  const fd=new FormData();for(const f of document.getElementById('files').files)fd.append('files',f);
+  const r=await fetch('/presentations/upload',{method:'POST',body:fd});const j=await r.json();
+  const out=document.getElementById('out');
+  if(!r.ok){out.textContent=JSON.stringify(j);return}
+  let h=`<div class="card"><div class="status">Status: ${j.status}</div><ul>`;
+  for(const f of j.findings)h+=`<li class="${f.severity}">[${f.severity}] ${f.message}</li>`;
+  h+=`</ul><small>${j.note}</small></div>`;
+  for(const d of j.documents){
+    h+=`<div class="card"><b>${d.doc_id}</b> (${d.doc_type}, ${d.extractor})<table><tr><th>Field</th><th>Value</th><th>Confidence</th><th>Source</th></tr>`;
+    for(const [k,f] of Object.entries(d.fields)){
+      const cls=f.value!==null&&f.confidence<0.8?'low':'';
+      h+=`<tr class="${cls}"><td>${k}</td><td>${f.value??''}</td><td>${f.confidence.toFixed(2)}</td><td>${(f.source??'').replace(/</g,'&lt;')}</td></tr>`}
+    h+='</table></div>'}
+  out.innerHTML=h}
+</script></body></html>
